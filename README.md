@@ -26,10 +26,8 @@ Open http://127.0.0.1:4193. Run `node --test test/smoke.test.mjs` for the unaffe
 | Fixtures | `fixtures/` | Synthetic release evidence and threshold policy |
 
 Start from the exact pin offered by [AceStack AI](https://acestack.ai/repository-interview). Keep the public contract intact, make a small testable change, and add a regression check. The fixture has no customer data or shared infrastructure.
-## Challenge · Recover a confirmed handoff after a lost response
+## Challenge · Block a rollout when cohort evidence fails
 
-The support workbench creates an operation when it previews a handoff. If the confirmation reply is lost, agents can retry from the open preview. The retry sometimes remains pending forever. Two agents using the same queue can also interfere with each other's drafts.
+Support wants to enable the next model revision. The fixed report meets the overall target while the accessibility cohort fails. The release view recommends approval.
 
-Use the explicit approval of the displayed summary. Persist at most one handoff per operation and return the original receipt when the same confirmation is retried. A second operation in the same queue must have its own receipt. A modified payload or cancelled draft must never record a handoff. Report pending or unknown status honestly in the browser, keeping the same operation available for recovery.
-
-Change the existing browser and service paths. Keep the existing draft, cancel and status routes. Add a regression test and explain how your solution handles the case where the first response is lost after the write.
+Apply the configured quality, latency, cost and sample-size policy to the aggregate and to every required cohort. Failures, including missing evidence and failed fallback outcomes, must appear under the cohort that needs attention. Exact threshold values are allowed. Do not let available fallback responses hide an unsuccessful handoff or modify the existing human handoff flow. Add a regression test and distinguish the evidence that blocks release from evidence that only describes the cohort.

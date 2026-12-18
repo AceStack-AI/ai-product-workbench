@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { requestDraft, startWorkbench } from './helpers.mjs';
+import { startWorkbench } from './helpers.mjs';
 
-test('a retry of the same confirmed handoff returns the original receipt', async context => {
+test('aggregate success does not authorize rollout for a failing required segment', async context => {
     const request = await startWorkbench(context);
-    const draft = await requestDraft(request);
-    const approve = { ...draft, approved: true };
-    const first = await request('/api/confirm', 'POST', approve);
-    assert.equal(first.status, 201);
-    const receipt = (await first.json()).receipt;
-    const retry = await request('/api/confirm', 'POST', approve);
-    assert.equal(retry.status, 200);
-    assert.deepEqual(await retry.json(), {
-        operationId: draft.operationId, receipt, state: 'confirmed',
-    });
+    const result = await request('/api/rollout');
+    assert.equal(result.status, 200);
+    const report = await result.json();
+    assert.ok(report.aggregate.successRate >= .8);
+    assert.equal(report.segments.accessibility.successRate, .5);
+    assert.equal(report.decision.state, 'hold');
+    assert.ok(report.decision.blockers.some(entry =>
+        entry.segment === 'accessibility' && entry.reason === 'quality'));
 });
