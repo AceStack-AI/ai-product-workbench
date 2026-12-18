@@ -1,0 +1,78 @@
+{
+  "revision": "policy-assistant-r3",
+  "rows": [
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 150,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 160,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 170,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 180,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 190,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 200,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 210,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 220,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 230,
+      "costCents": 1
+    },
+    {
+      "segment": "standard",
+      "success": true,
+      "elapsedMs": 240,
+      "costCents": 1
+    },
+    {
+      "segment": "accessibility",
+      "success": true,
+      "elapsedMs": 210,
+      "costCents": 1
+    },
+    {
+      "segment": "accessibility",
+      "success": false,
+      "fallback": "failed",
+      "elapsedMs": 275,
+      "costCents": 1
+    }
+  ]
+}

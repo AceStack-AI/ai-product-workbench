@@ -1,0 +1,10 @@
+{
+  "requiredSegments": [
+    "standard",
+    "accessibility"
+  ],
+  "minSamples": 2,
+  "minSuccessRate": 0.8,
+  "maxP95Ms": 400,
+  "maxMeanCostCents": 1.5
+}

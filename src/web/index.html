@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Support workbench</title></head>
+<body>
+    <main>
+        <h1>Support workbench</h1>
+        <p>This workbench uses a synthetic model and a local handoff log.</p>
+        <form id="draft-form">
+            <label for="message">Customer issue</label>
+            <textarea id="message" name="message" rows="3" required minlength="12"></textarea>
+            <label for="queue">Queue</label>
+            <select id="queue" name="queue">
+                <option value="delivery">Delivery operations</option>
+                <option value="accounts">Account support</option>
+                <option value="general">Support triage</option>
+            </select>
+            <button>Draft a handoff</button>
+        </form>
+        <section id="preview" hidden aria-labelledby="draft-title">
+            <h2 id="draft-title">Review the draft</h2><p id="draft-summary"></p>
+            <button id="confirm">Confirm handoff</button>
+            <button id="cancel">Cancel</button>
+        </section>
+        <p id="status" role="status"></p>
+        <section aria-labelledby="rollout-title">
+            <h2 id="rollout-title">Assistant release check</h2>
+            <button id="evaluate">Review the rollout</button>
+            <div id="rollout" role="status"></div>
+        </section>
+    </main>
+    <script type="module" src="/client.mjs"></script>
+</body>
+</html>
